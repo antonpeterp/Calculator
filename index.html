@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Calculator</title>
+    <meta name="description" content="Calculator" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: rgb(19, 23, 14);
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .container {
+        width: 340px;
+        background: #3a3a3a;
+        padding: 20px;
+        border-radius: 15px;
+      }
+
+      .displayvalue {
+        background: #f2f2f2;
+        height: 80px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        text-align: right;
+        padding: 10px 15px;
+        font-size: 32px;
+        color: black;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .previousvalue {
+        font-size: 16px;
+        opacity: 0.6;
+        height: 20px;
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+
+      button {
+        padding: 20px;
+        font-size: 20px;
+        border: none;
+        background: #505050;
+        color: white;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      button:hover {
+        background: #6d6d6d;
+      }
+
+      #equal {
+        background: #33a532;
+        color: white;
+      }
+
+      #equal:hover {
+        background: #2b8f2a;
+      }
+
+      .operator {
+        background: #f39c12;
+      }
+
+      .operator:hover {
+        background: #d5890f;
+      }
+
+      .top {
+        background: #b8453d;
+      }
+
+      .top:hover {
+        background: #9e3a34;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="displayvalue">
+        <div class="previousvalue"></div>
+        <div class="current"></div>
+      </div>
+
+      <div class="buttons">
+        <button class="top" onclick="allClear()">AC</button>
+        <button class="top" onclick="deletev()">DEL</button>
+        <button class="operator" onclick="addValue('.')">.</button>
+        <button class="operator" onclick="addValue('/')">/</button>
+
+        <button onclick="addValue('1')">1</button>
+        <button onclick="addValue('2')">2</button>
+        <button onclick="addValue('3')">3</button>
+        <button class="operator" onclick="addValue('*')">×</button>
+
+        <button onclick="addValue('4')">4</button>
+        <button onclick="addValue('5')">5</button>
+        <button onclick="addValue('6')">6</button>
+        <button class="operator" onclick="addValue('-')">-</button>
+
+        <button onclick="addValue('7')">7</button>
+        <button onclick="addValue('8')">8</button>
+        <button onclick="addValue('9')">9</button>
+        <button class="operator" onclick="addValue('+')">+</button>
+
+        <button onclick="addValue('0')" style="grid-column: span 2">0</button>
+        <button id="equal" onclick="solve()">=</button>
+      </div>
+    </div>
+
+    <script>
+      const display = document.querySelector(".current");
+      const previous = document.querySelector(".previousvalue");
+
+      function addValue(val) {
+        display.innerText += val;
+      }
+
+      function allClear() {
+        display.innerText = "";
+        previous.innerText = "";
+      }
+
+      function deletev() {
+        display.innerText = display.innerText.slice(0, -1);
+      }
+
+      function solve() {
+        try {
+          let expression = display.innerText;
+          previous.innerText = expression;
+
+          let result = eval(expression);
+          display.innerText = result;
+        } catch (e) {
+          display.innerText = "Error";
+        }
+      }
+    </script>
+  </body>
+</html>
